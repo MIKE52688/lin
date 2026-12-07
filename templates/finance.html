@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h2>往来与账户余额</h2><p>M1 已过账业务实时计入余额，负往来余额表示退货形成的待退款。</p>{% for title,rows in [('应收',receivable),('应付',payable),('现金银行当前余额',accounts)] %}<h3>{{title}}</h3><table><tr><th>名称</th><th>余额（元）</th></tr>{% for row in rows %}<tr><td>{{row.name}}</td><td>{{row.balance_cent|money}}</td></tr>{% endfor %}</table>{% endfor %}{% endblock %}
